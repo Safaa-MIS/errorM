@@ -7,7 +7,7 @@ import { ROUTES } from '@errormanagement/shared/domain';
 
 // Auth Guard - Protects routes that require authentication
 
-export const authGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const router = inject(Router);
   const platformId = inject(PLATFORM_ID);
@@ -25,8 +25,12 @@ export const authGuard: CanActivateFn = (route, state) => {
   if (currentStatus === true) {
     return true;
   }
-
-  // If status unknown(null) or false, check with backend
+ //  Check if we already KNOW the user is NOT logged in
+  // loggedIn = false means we already confirmed they are not logged in
+  if (currentStatus === false) {
+    return router.parseUrl(ROUTES.AUTH.LOGIN);
+  }
+  // If status unknown(null) , check with backend
   // Return Observable for async guard support
   return authService.checkAuthStatus().pipe(
     map((isAuthenticated) => {

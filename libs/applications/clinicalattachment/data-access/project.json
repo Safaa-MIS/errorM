@@ -1,6 +1,6 @@
 {
   "name": "data-access-clinical",
-  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
     "sourceRoot": "libs/applications/clinicalattachment/data-access/src",
   "prefix": "lib",
   "projectType": "library",
@@ -10,12 +10,12 @@
       "executor": "@nx/angular:ng-packagr-lite",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
-        "project": "libs/applications/clinicalattachment/src/lib/data-access/ng-package.json",
-        "tsConfig": "libs/applications/clinicalattachment/src/lib/data-access/tsconfig.lib.json"
+        "project": "libs/applications/clinicalattachment/data-access/ng-package.json",
+        "tsConfig": "libs/applications/clinicalattachment/data-access/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/applications/clinicalattachment/src/lib/data-access/tsconfig.lib.prod.json"
+          "tsConfig": "libs/applications/clinicalattachment/data-access/tsconfig.lib.prod.json"
         },
         "development": {}
       },

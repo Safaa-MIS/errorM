@@ -5,11 +5,11 @@ export const appRoutes: Route[] = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'applications',
+    redirectTo: 'login',
   },
   {
     path: 'login',
-    // canActivate: [noAuthGuard],
+    canActivate: [noAuthGuard],
     loadComponent: () =>
       import('@errormanagement/feature-login').then((m) => m.FeatureLogin),
   },
