@@ -19,7 +19,7 @@ import {
   withInterceptors,
   withXsrfConfiguration,
 } from '@angular/common/http';
-import { jwtInterceptor } from '@errormanagement/utils';
+import { csrfInterceptor, jwtInterceptor } from '@errormanagement/utils';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -30,10 +30,10 @@ export const appConfig: ApplicationConfig = {
     { provide: UrlSerializer, useClass: LowerCaseUrlSerializer },
     provideHttpClient(
       withFetch(),
-      withInterceptors([jwtInterceptor]),
+      withInterceptors([csrfInterceptor, jwtInterceptor]),
       withXsrfConfiguration({
-        cookieName: '',
-        headerName: '',
+        cookieName: 'XSRF-TOKEN',
+        headerName: 'X-XSRF-TOKEN',
       }),
     ),
   ],

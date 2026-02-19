@@ -34,7 +34,7 @@ export class FeatureCards {
   // debug signals:
   constructor() {
     effect(() => {
-      console.log('Applications updated:', this.apps());
+      //console.log('Applications updated:', this.apps());
     });
   }
   vm = computed(() =>

@@ -23,7 +23,7 @@ export const authGuard: CanActivateFn = (route, state) => {
   return authService.checkAuthStatus().pipe(
     map((isAuthenticated) => {
       if (isAuthenticated) {
-        console.log('[AuthGuard] User authenticated, allowing access');
+        //console.log('[AuthGuard] User authenticated, allowing access');
         return true;
       }
 

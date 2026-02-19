@@ -9,7 +9,7 @@ export const appRoutes: Route[] = [
   },
   {
     path: 'login',
-    canActivate: [noAuthGuard],
+    // canActivate: [noAuthGuard],
     loadComponent: () =>
       import('@errormanagement/feature-login').then((m) => m.FeatureLogin),
   },
@@ -30,14 +30,13 @@ export const appRoutes: Route[] = [
       },
       {
         path: 'patientservices',
-        //  canActivate: [permissionGuard],
         canActivateChild: [permissionGuard],
         loadComponent: () =>
           import('@errormanagement/shared/ui').then((m) => m.MainLayout),
         children: [
           {
             path: '',
-            //     canActivate: [permissionGuard],
+            canActivate: [permissionGuard],
             data: { permission: 'view_patientservices' },
             loadComponent: () =>
               import('@errormanagement/patientservices').then(
@@ -46,10 +45,7 @@ export const appRoutes: Route[] = [
           },
           {
             path: 'medicalservices',
-            //    canActivate: [permissionGuard],
             canActivateChild: [permissionGuard],
-            loadComponent: () =>
-              import('@errormanagement/shared/ui').then((m) => m.MainLayout),
             children: [
               {
                 path: 'sickleave',
@@ -57,7 +53,34 @@ export const appRoutes: Route[] = [
                 data: { permission: 'view_medicalservices_sickleave' },
                 loadComponent: () =>
                   import('@errormanagement/patientservices').then(
-                    (m) => m.Patientservices,
+                    (m) => m.FeatureSickleave,
+                  ),
+              },
+              {
+                path: 'medicalreport',
+                canActivate: [permissionGuard],
+                data: { permission: 'view_medicalservices_medicalreport' },
+                loadComponent: () =>
+                  import('@errormanagement/patientservices').then(
+                    (m) => m.FeatureMedicalreport,
+                  ),
+              },
+              {
+                path: 'vaccines',
+                canActivate: [permissionGuard],
+                data: { permission: 'view_medicalservices_vaccines' },
+                loadComponent: () =>
+                  import('@errormanagement/patientservices').then(
+                    (m) => m.FeatureVaccines,
+                  ),
+              },
+              {
+                path: 'labresults',
+                canActivate: [permissionGuard],
+                data: { permission: 'view_medicalservices_labresults' },
+                loadComponent: () =>
+                  import('@errormanagement/patientservices').then(
+                    (m) => m.FeatureLabresults,
                   ),
               },
             ],
@@ -72,11 +95,29 @@ export const appRoutes: Route[] = [
         children: [
           {
             path: '',
-            // canActivate: [permissionGuard],
-            data: { permission: 'view_clinical_attachment' },
+            canActivate: [permissionGuard],
+            data: { permission: 'view_clinicalattachment' },
             loadComponent: () =>
               import('@errormanagement/clinicalattachment').then(
                 (m) => m.Clinicalattachment,
+              ),
+          },
+          {
+            path: 'list',
+            canActivate: [permissionGuard],
+            data: { permission: 'view_clinicalattachment_applications' },
+            loadComponent: () =>
+              import('@errormanagement/clinicalattachment').then(
+                (m) => m.ClinicalAttachmentList,
+              ),
+          },
+          {
+            path: 'checkpermission',
+            canActivate: [permissionGuard],
+            data: { permission: 'view_clinicalattachment_checkpermission' },
+            loadComponent: () =>
+              import('@errormanagement/clinicalattachment').then(
+                (m) => m.Checkuserpermission,
               ),
           },
         ],

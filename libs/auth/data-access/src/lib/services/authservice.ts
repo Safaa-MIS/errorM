@@ -101,7 +101,7 @@ export class AuthService {
         tap((response) => {
           this.currentUser.set(response.user);
 
-          console.log(response.user);
+          //console.log(response.user);
           this.loggedIn.set(true);
           this.isSubmitting.set(false);
           this.logger.info('User logged in successfully', 'AuthService', {
@@ -140,7 +140,7 @@ export class AuthService {
         map((response) => {
           if (response?.user) {
             this.currentUser.set(response.user);
-            console.log(response.user);
+            //console.log(response.user);
             this.loggedIn.set(true);
             this.currentUserSubject.next(response.user);
             return true;
@@ -192,7 +192,20 @@ export class AuthService {
       }),
     );
   }
-
+  /**
+   * Validate permission with backend (optional for double-check)
+   * Primary validation must happen on backend
+   */
+  validatePermissionWithBackend(permission: string): Observable<boolean> {
+    return this.http
+      .post<{
+        authorized: boolean;
+      }>(`${this.config.apiUrl}${API_ENDPOINTS.AUTH.VALIDATE_PERMISSION}`, { permission }, { withCredentials: true })
+      .pipe(
+        map((response) => response.authorized),
+        catchError(() => of(false)),
+      );
+  }
   // /**
   //  * Check if user has a specific role
   //  * @param role - Role to check
