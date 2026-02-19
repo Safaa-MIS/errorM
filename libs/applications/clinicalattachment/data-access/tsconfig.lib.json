@@ -1,11 +1,11 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "../../../../../../dist/out-tsc",
     "declaration": true,
     "declarationMap": true,
     "inlineSources": false,
-    "sourceMap": false, 
+    "sourceMap": false,
     "types": [],
     "module": "preserve"
   },
