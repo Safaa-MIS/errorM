@@ -1,6 +1,8 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { PLATFORM_ID } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import {
   Observable,
   tap,
@@ -56,6 +58,7 @@ export class AuthService {
   private readonly config = inject(APP_CONFIG);
   private readonly logger = inject(LoggerService);
 
+  private readonly platformId = inject(PLATFORM_ID);
   // State management with signals (zoneless ready)
   private readonly currentUser = signal<AuthResponse['user'] | null>(null);
   private readonly loggedIn = signal<boolean | null>(null);
@@ -77,8 +80,7 @@ export class AuthService {
   >(null);
 
   constructor() {
-    // Check auth status on service initialization
-    //this.checkAuthStatus().subscribe();
+    // The authGuard will call it when a protected route is accessed
   }
 
   /**
@@ -126,6 +128,14 @@ export class AuthService {
    * @returns Observable of authentication status
    */
   checkAuthStatus(): Observable<boolean> {
+
+    // On the server side (SSR), we cannot check auth via cookies so Skip auth check on server side (SSR)
+    // Return false immediately to avoid HTTP calls during SSR
+    if (!isPlatformBrowser(this.platformId)) {
+      return of(false);
+    }
+
+
     // Return cached observable if exists
     if (this.authStatusCache$) {
       return this.authStatusCache$;

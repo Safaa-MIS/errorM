@@ -1,16 +1,21 @@
-import { inject } from '@angular/core';
+import { inject, PLATFORM_ID, isPlatformBrowser } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '@errormanagement/data-access-auth';
 
 export const noAuthGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   const authService = inject(AuthService);
+  const platformId = inject(PLATFORM_ID);
 
+  // Skip on server side
+  if (!isPlatformBrowser(platformId)) {
+    return true;
+  }
   const isLoggedIn = authService.isLoggedIn();
   //console.log('NoAuthGuard - isLoggedIn:', isLoggedIn);
   if (isLoggedIn === true) {
     console.warn('[noAuthGuard] is loggedin');
-    return router.parseUrl('/applications/hub');
+    return router.parseUrl('/applications');
   }
   console.warn('[noAuthGuard] is not loggedin');
   // Allow access to login if not logged in or status unknown

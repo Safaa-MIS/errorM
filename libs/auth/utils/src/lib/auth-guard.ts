@@ -1,4 +1,5 @@
-import { inject } from '@angular/core';
+import { inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '@errormanagement/data-access-auth';
 import { map, catchError, of } from 'rxjs';
@@ -9,7 +10,14 @@ import { ROUTES } from '@errormanagement/shared/domain';
 export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
   const router = inject(Router);
+  const platformId = inject(PLATFORM_ID);
 
+  // On the server (SSR), do not check auth — the browser will  handle it
+  if (!isPlatformBrowser(platformId)) {
+    // Return true during SSR — the actual check happens in the browser
+    // The server routes config handles this with RenderMode.Server
+    return true;
+  }
   // Get current logged-in status
   const currentStatus = authService.isLoggedIn();
 
@@ -18,7 +26,7 @@ export const authGuard: CanActivateFn = (route, state) => {
     return true;
   }
 
-  // If status unknown or false, check with backend
+  // If status unknown(null) or false, check with backend
   // Return Observable for async guard support
   return authService.checkAuthStatus().pipe(
     map((isAuthenticated) => {
