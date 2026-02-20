@@ -287,7 +287,7 @@ export class LoggerService {
         error?.stack
       );
     }
-  }
+  }*/
   /**
    * Log FATAL level message
    * Critical errors that require immediate attention (logged to console and backend)
