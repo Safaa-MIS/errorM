@@ -1,6 +1,7 @@
-import { Injectable, signal, computed, inject } from '@angular/core';
+import { Injectable, signal, computed, inject,PLATFORM_ID } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
 import {
   Observable,
   tap,
@@ -56,6 +57,7 @@ export class AuthService {
   private readonly config = inject(APP_CONFIG);
   private readonly logger = inject(LoggerService);
 
+  private readonly platformId = inject(PLATFORM_ID);
   // State management with signals (zoneless ready)
   private readonly currentUser = signal<AuthResponse['user'] | null>(null);
   private readonly loggedIn = signal<boolean | null>(null);
@@ -77,8 +79,7 @@ export class AuthService {
   >(null);
 
   constructor() {
-    // Check auth status on service initialization
-    //this.checkAuthStatus().subscribe();
+    // The authGuard will call it when a protected route is accessed
   }
 
   /**
@@ -101,7 +102,7 @@ export class AuthService {
         tap((response) => {
           this.currentUser.set(response.user);
 
-          console.log(response.user);
+          //console.log(response.user);
           this.loggedIn.set(true);
           this.isSubmitting.set(false);
           this.logger.info('User logged in successfully', 'AuthService', {
@@ -126,6 +127,14 @@ export class AuthService {
    * @returns Observable of authentication status
    */
   checkAuthStatus(): Observable<boolean> {
+
+    // On the server side (SSR), we cannot check auth via cookies so Skip auth check on server side (SSR)
+    // Return false immediately to avoid HTTP calls during SSR
+    if (!isPlatformBrowser(this.platformId)) {
+      return of(false);
+    }
+
+
     // Return cached observable if exists
     if (this.authStatusCache$) {
       return this.authStatusCache$;
@@ -140,7 +149,7 @@ export class AuthService {
         map((response) => {
           if (response?.user) {
             this.currentUser.set(response.user);
-            console.log(response.user);
+            //console.log(response.user);
             this.loggedIn.set(true);
             this.currentUserSubject.next(response.user);
             return true;
@@ -192,7 +201,20 @@ export class AuthService {
       }),
     );
   }
-
+  /**
+   * Validate permission with backend (optional for double-check)
+   * Primary validation must happen on backend
+   */
+  validatePermissionWithBackend(permission: string): Observable<boolean> {
+    return this.http
+      .post<{
+        authorized: boolean;
+      }>(`${this.config.apiUrl}${API_ENDPOINTS.AUTH.VALIDATE_PERMISSION}`, { permission }, { withCredentials: true })
+      .pipe(
+        map((response) => response.authorized),
+        catchError(() => of(false)),
+      );
+  }
   // /**
   //  * Check if user has a specific role
   //  * @param role - Role to check
@@ -261,7 +283,7 @@ export class AuthService {
    * Clear authentication state
    * Private method to reset all auth-related state
    */
-  private clearAuthState(): void {
+  clearAuthState(): void {
     this.currentUser.set(null);
     this.loggedIn.set(false);
     this.authStatusCache$ = null;

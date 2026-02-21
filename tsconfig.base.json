@@ -45,7 +45,7 @@
         "libs/shared/util-logging/src/index.ts"
       ],
       "@errormanagement/data-access-clinical": [
-        "libs/applications/clinicalattachment/src/lib/data-access/src/index.ts"
+        "libs/applications/clinicalattachment/data-access/src/index.ts"
       ],
       "@errormanagement/data-access-patientservices": [
         "libs/applications/patientservices/data-access/src/index.ts"

@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, signal ,computed} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '@errormanagement/data-access-auth';
 
 import { NavigationService } from '@errormanagement/shared/ui-services';
 @Component({
   selector: 'lib-main-layout',
-  imports: [RouterOutlet, RouterLink ,CommonModule],
+  imports: [RouterOutlet, RouterLink ,CommonModule,RouterLinkActive],
   templateUrl: './MainLayout.html',
   styleUrl: './MainLayout.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

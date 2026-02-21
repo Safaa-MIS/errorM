@@ -41,7 +41,7 @@ export const permissionGuard: CanActivateFn = (
       return router.parseUrl('/unauthorized');
     }
 
-    console.log(`Permission granted: ${permission}`);
+    //console.log(`Permission granted: ${permission}`);
     return true;
   }
 
@@ -58,11 +58,11 @@ export const permissionGuard: CanActivateFn = (
       return router.parseUrl('/unauthorized');
     }
 
-    console.log('Permissions granted:', permissions);
+    //console.log('Permissions granted:', permissions);
     return true;
   }
 
   // No permission specified - allow access
-  console.log('No permission specified in route data');
+  //console.log('No permission specified in route data');
   return true;
 };

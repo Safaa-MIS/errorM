@@ -20,7 +20,8 @@ export class FeatureCards {
     this.appsService.getApplications().pipe(
       catchError((error) => {
         // Check if error is authentication-related (401/403)
-        if (error?.status === 401 || error?.status === 403) {
+        if (error?.status === 401 || error?.status === 403|| error?.status === 0 || error?.status === undefined) {
+         this.authService.clearAuthState();
           this.router.navigate(['/login']);
           return of([]);
         }
@@ -34,7 +35,7 @@ export class FeatureCards {
   // debug signals:
   constructor() {
     effect(() => {
-      console.log('Applications updated:', this.apps());
+      //console.log('Applications updated:', this.apps());
     });
   }
   vm = computed(() =>

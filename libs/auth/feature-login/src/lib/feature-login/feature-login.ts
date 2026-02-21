@@ -35,7 +35,10 @@ export class FeatureLogin {
   onSubmit() {
     if (this.loginForm.valid) {
       this.authService.login(this.loginForm.getRawValue()).subscribe({
-        next: () => this.router.navigate(['applications/hub']),
+        next: () => this.router.navigate(['applications']),
+          error: () => {
+          // Error is already handled in authService.errorMessage signal
+        }
       });
     }
   }

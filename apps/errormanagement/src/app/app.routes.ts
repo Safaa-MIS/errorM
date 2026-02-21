@@ -30,7 +30,7 @@ export const appRoutes: Route[] = [
       },
       {
         path: 'patientservices',
-        //  canActivate: [permissionGuard],
+        canActivate: [authGuard],
         canActivateChild: [permissionGuard],
         loadComponent: () =>
           import('@errormanagement/shared/ui').then((m) => m.MainLayout),

@@ -1,4 +1,3 @@
-
 export const ROUTES = {
   AUTH: {
     LOGIN: '/login',
@@ -39,6 +38,7 @@ export const API_ENDPOINTS = {
     LOGOUT: '/auth/logout',
     STATUS: '/auth/status',
     REFRESH: '/auth/refresh',
+    VALIDATE_PERMISSION: '/auth/validate-permission',
   },
   CSRF: '/csrf-token',
   USERS: {
